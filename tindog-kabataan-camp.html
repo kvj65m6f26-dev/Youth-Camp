@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tindog Kabataan Camp 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --deep-tide: #0A3F41;
+  --mid-tide: #12615F;
+  --sand: #F2E9D3;
+  --coral: #E4602F;
+  --sun: #E7A939;
+  --driftwood: #241F19;
+  --foam: #FBF8F1;
+  --line: rgba(10,63,65,0.16);
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--foam);
+  color:var(--driftwood);
+  font-family:var(--font-body);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+::selection{background:var(--sun);color:var(--driftwood);}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:radial-gradient(120% 100% at 15% 0%, var(--mid-tide) 0%, var(--deep-tide) 55%, #072a2b 100%);
+  color:var(--sand);
+  padding:72px 0 0;
+  position:relative;
+  overflow:hidden;
+}
+.hero-eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--sun);
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--sun);display:inline-block;}
+.hero h1{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(44px,7vw,88px);
+  line-height:0.98;
+  margin:20px 0 6px;
+  letter-spacing:-0.01em;
+}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--sun);}
+.hero .sub{
+  font-size:clamp(15px,1.8vw,19px);
+  max-width:560px;
+  color:rgba(242,233,211,0.82);
+  margin-bottom:36px;
+}
+.hero-meta{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;
+  background:rgba(242,233,211,0.16);
+  border-top:1px solid rgba(242,233,211,0.16);
+  margin-top:8px;
+}
+.hero-meta div{
+  background:var(--deep-tide);
+  padding:20px 4px 24px 0;
+}
+.hero-meta .label{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:rgba(242,233,211,0.55);
+  margin-bottom:8px;
+}
+.hero-meta .val{font-family:var(--font-display);font-size:20px;font-weight:500;}
+
+.tide-divider{width:100%;display:block;margin-top:56px;}
+
+/* ---------- SECTION HEADERS ---------- */
+.section{padding:80px 0;}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  margin-bottom:44px;
+  border-bottom:1.5px solid var(--line);
+  padding-bottom:20px;
+}
+.section-head .tag{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--coral);
+  margin-bottom:10px;
+  display:block;
+}
+.section-head h2{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(28px,3.6vw,42px);
+  color:var(--deep-tide);
+}
+.section-head p{max-width:320px;font-size:14.5px;color:#5b5348;padding-bottom:4px;}
+
+/* ---------- PILLARS ---------- */
+.pillar-note{
+  background:var(--sand);
+  border-left:3px solid var(--coral);
+  padding:14px 18px;
+  font-size:13.5px;
+  color:#54432b;
+  margin-bottom:32px;
+  border-radius:0 6px 6px 0;
+}
+.pillar-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.pillar-card{
+  background:var(--foam);
+  padding:28px 22px;
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:background 0.2s ease;
+}
+.pillar-card:hover{background:var(--sand);}
+.pillar-num{font-family:var(--font-mono);font-size:12px;color:var(--coral);}
+.pillar-card h3{
+  font-family:var(--font-display);
+  font-size:19px;
+  font-weight:600;
+  color:var(--deep-tide);
+  margin:14px 0 8px;
+}
+.pillar-card span{font-size:13px;color:#6b6255;}
+
+/* ---------- PROGRAM FLOW ---------- */
+.day-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:0;
+  flex-wrap:wrap;
+}
+.day-tab{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.04em;
+  padding:12px 20px;
+  background:transparent;
+  border:1.5px solid var(--line);
+  border-bottom:none;
+  color:#6b6255;
+  cursor:pointer;
+  border-radius:8px 8px 0 0;
+  transition:all 0.15s ease;
+}
+.day-tab.active{
+  background:var(--deep-tide);
+  color:var(--sand);
+  border-color:var(--deep-tide);
+}
+.day-panel{display:none;border:1.5px solid var(--line);border-radius:0 8px 8px 8px;padding:8px 0;}
+.day-panel.active{display:block;}
+.day-title{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:600;
+  color:var(--coral);
+  padding:22px 26px 6px;
+}
+.day-sub{padding:0 26px 18px;font-size:13.5px;color:#6b6255;border-bottom:1px solid var(--line);}
+.schedule-row{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:20px;
+  padding:16px 26px;
+  border-bottom:1px solid var(--line);
+}
+.schedule-row:last-child{border-bottom:none;}
+.schedule-row .time{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--coral);
+  padding-top:2px;
+}
+.schedule-row .activity h4{
+  font-size:15px;
+  font-weight:600;
+  color:var(--driftwood);
+  margin-bottom:3px;
+}
+.schedule-row .activity p{font-size:13.5px;color:#6b6255;}
+
+/* ---------- RUNWAY / TIDE TIMELINE ---------- */
+.runway{position:relative;padding-top:20px;}
+.runway-track{position:relative;padding-left:36px;}
+.runway-track::before{
+  content:'';
+  position:absolute;
+  left:7px;top:6px;bottom:6px;
+  width:2px;
+  background:linear-gradient(to bottom, var(--line) 0%, var(--coral) 100%);
+}
+.runway-item{position:relative;padding-bottom:38px;}
+.runway-item:last-child{padding-bottom:0;}
+.runway-dot{
+  position:absolute;left:-36px;top:2px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--foam);
+  border:2.5px solid var(--mid-tide);
+}
+.runway-item.milestone .runway-dot{background:var(--coral);border-color:var(--coral);width:18px;height:18px;left:-37px;}
+.runway-week{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--mid-tide);
+  margin-bottom:6px;
+}
+.runway-item.milestone .runway-week{color:var(--coral);font-weight:600;}
+.runway-item h4{
+  font-family:var(--font-display);
+  font-size:19px;
+  font-weight:600;
+  margin-bottom:8px;
+  color:var(--deep-tide);
+}
+.runway-item ul{padding-left:18px;font-size:13.8px;color:#514a3e;}
+.runway-item li{margin-bottom:4px;}
+
+/* ---------- LOGISTICS ---------- */
+.logi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.logi-card{background:var(--foam);padding:24px 20px;}
+.logi-card .label{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--coral);margin-bottom:10px;}
+.logi-card .val{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--deep-tide);margin-bottom:6px;}
+.logi-card p{font-size:12.8px;color:#6b6255;}
+
+/* ---------- CLOSING ---------- */
+.closing{
+  background:var(--deep-tide);
+  color:var(--sand);
+  padding:70px 0;
+  text-align:center;
+}
+.closing h2{
+  font-family:var(--font-display);
+  font-size:clamp(26px,4vw,40px);
+  font-weight:600;
+  margin-bottom:16px;
+}
+.closing p{max-width:520px;margin:0 auto;color:rgba(242,233,211,0.75);font-size:14.5px;}
+.closing .tagline{
+  margin-top:28px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--sun);
+}
+
+@media(max-width:760px){
+  .pillar-grid{grid-template-columns:repeat(2,1fr);}
+  .logi-grid{grid-template-columns:repeat(2,1fr);}
+  .schedule-row{grid-template-columns:80px 1fr;}
+  .hero{padding-top:48px;}
+  .section{padding:56px 0;}
+}
+@media(max-width:520px){
+  .pillar-grid{grid-template-columns:1fr;}
+  .logi-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-eyebrow">Linggo ng Kabataan &middot; August 2026</span>
+    <h1>Tindog<br><em>Kabataan</em> Camp</h1>
+    <p class="sub">A 3-day, 2-night youth leadership immersion built directly on Tindog Bantayan's pillars &mdash; where SK officers and youth leaders from across Bantayan turn advocacy into action plans they carry home.</p>
+    <div class="hero-meta">
+      <div><div class="label">Dates</div><div class="val">Aug 21&ndash;23</div></div>
+      <div><div class="label">Nights</div><div class="val">2 Nights</div></div>
+      <div><div class="label">Delegates</div><div class="val">~120&ndash;150</div></div>
+      <div><div class="label">Scope</div><div class="val">Cluster of Brgys.</div></div>
+      <div><div class="label">Pillars</div><div class="val">6 Tracks</div></div>
+    </div>
+  </div>
+  <svg class="tide-divider" viewBox="0 0 1080 60" preserveAspectRatio="none" style="height:52px;">
+    <path d="M0,30 C180,60 360,0 540,30 C720,60 900,0 1080,30 L1080,60 L0,60 Z" fill="#FBF8F1"/>
+  </svg>
+</header>
+
+<main class="wrap">
+
+  <!-- WHY THIS CAMP -->
+  <section class="section" style="padding-top:56px;">
+    <div class="section-head">
+      <div>
+        <span class="tag">Why it's different</span>
+        <h2>Not a generic camp &mdash;<br>a Tindog Bantayan checkpoint</h2>
+      </div>
+      <p>Every module, rotation, and pitch traces back to a pillar delegates already know from their own barangay work.</p>
+    </div>
+    <p style="max-width:640px;font-size:15px;color:#4a4335;">Most youth camps run generic leadership talks disconnected from what SK officers actually do on Mondays. This camp instead uses <strong>Tindog Bantayan's six pillars as the entire spine</strong> of the program &mdash; delegates rotate through real pillar stations, do a hands-on field immersion tied to an actual pillar activity, and leave with a pillar action plan their own Sanggunian can adopt. It's recruitment, training, and program rollout happening in the same three days.</p>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section" style="padding-top:0;">
+    <div class="section-head">
+      <div>
+        <span class="tag">The Spine</span>
+        <h2>Six Pillars, Six Stations</h2>
+      </div>
+    </div>
+    <div class="pillar-note">Swap these labels for your actual Tindog Bantayan pillar names &mdash; the structure (6 rotating stations, 1 field immersion, 1 final pitch) stays the same either way.</div>
+    <div class="pillar-grid">
+      <div class="pillar-card"><span class="pillar-num">01</span><h3>Dagat &amp; Baybayon</h3><span>Marine &amp; coastal stewardship, coral &amp; mangrove work</span></div>
+      <div class="pillar-card"><span class="pillar-num">02</span><h3>Basura &amp; Kahinlo</h3><span>Waste management, segregation, cleanliness drives</span></div>
+      <div class="pillar-card"><span class="pillar-num">03</span><h3>Kalikupan &amp; Klima</h3><span>Climate resilience &amp; disaster preparedness</span></div>
+      <div class="pillar-card"><span class="pillar-num">04</span><h3>Gobyerno sa Kabatan-onan</h3><span>Youth governance, civic accountability, SK leadership</span></div>
+      <div class="pillar-card"><span class="pillar-num">05</span><h3>Panginabuhi nga Lunhaw</h3><span>Green livelihood &amp; youth entrepreneurship</span></div>
+      <div class="pillar-card"><span class="pillar-num">06</span><h3>Kultura &amp; Kalambigitan</h3><span>Culture, sports, and community engagement</span></div>
+    </div>
+  </section>
+
+  <!-- PROGRAM FLOW -->
+  <section class="section" id="flow">
+    <div class="section-head">
+      <div>
+        <span class="tag">Program Flow</span>
+        <h2>3 Days, 2 Nights</h2>
+      </div>
+      <p>Tap a day to see the full run of show.</p>
+    </div>
+
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="showDay(1)">DAY 1 &mdash; Aug 21</button>
+      <button class="day-tab" onclick="showDay(2)">DAY 2 &mdash; Aug 22</button>
+      <button class="day-tab" onclick="showDay(3)">DAY 3 &mdash; Aug 23</button>
+    </div>
+
+    <div class="day-panel active" id="day1">
+      <div class="day-title">Pag-abot ug Pagmata</div>
+      <div class="day-sub">Arrival &amp; Awakening &mdash; get delegates settled, oriented, and introduced to the six pillars.</div>
+      <div class="schedule-row"><div class="time">8:00&ndash;10:00 AM</div><div class="activity"><h4>Registration &amp; billeting</h4><p>Barangay delegations check in, get camp kits and pillar-team assignments.</p></div></div>
+      <div class="schedule-row"><div class="time">10:00&ndash;11:00 AM</div><div class="activity"><h4>Opening program</h4><p>Flag ceremony, invocation, welcome from SK Federation, keynote from the Vice Mayor / SB.</p></div></div>
+      <div class="schedule-row"><div class="time">11:00 AM&ndash;12:00 NN</div><div class="activity"><h4>Camp orientation &amp; grouping</h4><p>House rules, safety briefing, delegates sorted into 6 pillar teams (mixed barangays).</p></div></div>
+      <div class="schedule-row"><div class="time">12:00&ndash;1:00 PM</div><div class="activity"><h4>Lunch</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">1:00&ndash;3:00 PM</div><div class="activity"><h4>Icebreakers + the Tindog Bantayan story</h4><p>Gallery-walk style intro to the vision, origin, and the six pillars delegates will work in.</p></div></div>
+      <div class="schedule-row"><div class="time">3:00&ndash;5:00 PM</div><div class="activity"><h4>Pillar station rotation 1</h4><p>Short hands-on primers at each of the 6 stations &mdash; every team gets a taste of all six.</p></div></div>
+      <div class="schedule-row"><div class="time">5:00&ndash;6:00 PM</div><div class="activity"><h4>Free time / settle in</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">6:00&ndash;7:00 PM</div><div class="activity"><h4>Dinner</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">7:00&ndash;9:00 PM</div><div class="activity"><h4>Bonfire night program</h4><p>Per-barangay cultural exchange, values orientation, camp fire talk.</p></div></div>
+      <div class="schedule-row"><div class="time">9:00 PM</div><div class="activity"><h4>Lights out</h4><p></p></div></div>
+    </div>
+
+    <div class="day-panel" id="day2">
+      <div class="day-title">Paglihok ug Pagtukod</div>
+      <div class="day-sub">Action &amp; Building &mdash; skills modules in the morning, real field work in the afternoon.</div>
+      <div class="schedule-row"><div class="time">5:30&ndash;6:30 AM</div><div class="activity"><h4>Wake-up energizer</h4><p>Fun run / movement break along the baybayon.</p></div></div>
+      <div class="schedule-row"><div class="time">6:30&ndash;7:30 AM</div><div class="activity"><h4>Breakfast</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">7:30&ndash;9:30 AM</div><div class="activity"><h4>Leadership modules, block A</h4><p>Public speaking &amp; privilege-speech writing, resolution drafting basics, participatory budgeting.</p></div></div>
+      <div class="schedule-row"><div class="time">9:45&ndash;11:45 AM</div><div class="activity"><h4>Pillar deep-dive workshop</h4><p>Each team stays in one pillar track and starts a real project worksheet.</p></div></div>
+      <div class="schedule-row"><div class="time">11:45 AM&ndash;1:00 PM</div><div class="activity"><h4>Lunch</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">1:00&ndash;4:00 PM</div><div class="activity"><h4>Field immersion</h4><p>Coastal cleanup, mini mangrove planting, or barangay walkthrough &mdash; matched to each team's pillar.</p></div></div>
+      <div class="schedule-row"><div class="time">4:00&ndash;5:00 PM</div><div class="activity"><h4>Team huddle</h4><p>Draft the team's mini action plan based on the day's immersion.</p></div></div>
+      <div class="schedule-row"><div class="time">5:00&ndash;6:00 PM</div><div class="activity"><h4>Free time / sports</h4><p>Pickleball demo court, volleyball, informal games.</p></div></div>
+      <div class="schedule-row"><div class="time">6:00&ndash;7:00 PM</div><div class="activity"><h4>Dinner</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">7:00&ndash;9:30 PM</div><div class="activity"><h4>Talent night + pitch rehearsal</h4><p>Cultural showcase, then quiet time for teams to rehearse tomorrow's pitch.</p></div></div>
+      <div class="schedule-row"><div class="time">9:30 PM</div><div class="activity"><h4>Lights out</h4><p></p></div></div>
+    </div>
+
+    <div class="day-panel" id="day3">
+      <div class="day-title">Pagpanaad ug Padulong</div>
+      <div class="day-sub">Commitment &amp; Forward &mdash; finalize plans, pitch to a real panel, and send delegates home with a mandate.</div>
+      <div class="schedule-row"><div class="time">6:00&ndash;7:00 AM</div><div class="activity"><h4>Wake up &amp; breakfast</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">7:00&ndash;9:00 AM</div><div class="activity"><h4>Finalize pillar action plans</h4><p>Poster and pitch prep per team.</p></div></div>
+      <div class="schedule-row"><div class="time">9:00&ndash;11:00 AM</div><div class="activity"><h4>Culminating activity: Pillar Pitching</h4><p>Each team presents to a panel of SB members, MENRO, MSWDO, and DepEd.</p></div></div>
+      <div class="schedule-row"><div class="time">11:00&ndash;11:30 AM</div><div class="activity"><h4>Awards</h4><p>Best Pillar Plan, Most Collaborative Barangay, Bantayan Spirit Award.</p></div></div>
+      <div class="schedule-row"><div class="time">11:30 AM&ndash;12:00 NN</div><div class="activity"><h4>Tugon sa Kabataan pledge signing</h4><p>Delegates commit to carrying their pillar plan back to their own SK.</p></div></div>
+      <div class="schedule-row"><div class="time">12:00&ndash;1:00 PM</div><div class="activity"><h4>Lunch</h4><p></p></div></div>
+      <div class="schedule-row"><div class="time">1:00&ndash;2:00 PM</div><div class="activity"><h4>Closing program</h4><p>Turnover of action plans to SB/SK Federation for formal adoption.</p></div></div>
+      <div class="schedule-row"><div class="time">2:00&ndash;3:00 PM</div><div class="activity"><h4>Packing &amp; departure</h4><p></p></div></div>
+    </div>
+  </section>
+
+  <!-- RUNWAY -->
+  <section class="section" id="runway">
+    <div class="section-head">
+      <div>
+        <span class="tag">The Runway</span>
+        <h2>Prep Timeline: Jul 6 &rarr; Camp Day</h2>
+      </div>
+      <p>5 weeks of prep, camp days, and a follow-through phase so plans don't die after Day 3.</p>
+    </div>
+
+    <div class="runway">
+      <div class="runway-track">
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Week 1 &middot; Jul 6&ndash;12</div>
+          <h4>Lock the concept</h4>
+          <ul>
+            <li>Draft concept note &amp; budget proposal for SB endorsement</li>
+            <li>Secure SK Federation and SB sign-off</li>
+            <li>Scout and shortlist venue on Bantayan</li>
+            <li>Draft resolution / funding request routed through the Vice Mayor's office</li>
+          </ul>
+        </div>
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Week 2 &middot; Jul 13&ndash;19</div>
+          <h4>Line up partners</h4>
+          <ul>
+            <li>Send invitations to cluster barangays</li>
+            <li>Confirm resource speakers: MENRO, MSWDO, DepEd, BFAR, PNP</li>
+            <li>Finalize venue contract</li>
+            <li>Design the 6 pillar-station modules and field immersion activities</li>
+          </ul>
+        </div>
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Week 3 &middot; Jul 20&ndash;26</div>
+          <h4>Open registration</h4>
+          <ul>
+            <li>Registration opens for barangay delegates</li>
+            <li>Procure camp kits, materials, supplies</li>
+            <li>Coordinate fund release with the Vice Mayor's office</li>
+            <li>Book meals, transport, and billeting</li>
+          </ul>
+        </div>
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Week 4 &middot; Jul 27&ndash;Aug 2</div>
+          <h4>Rehearse the run</h4>
+          <ul>
+            <li>Finalize delegate list, sort into the 6 pillar teams</li>
+            <li>Dry-run with facilitators and station leads</li>
+            <li>Print modules, IDs, certificates</li>
+            <li>Walk through the program flow with emcees</li>
+          </ul>
+        </div>
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Week 5 &middot; Aug 3&ndash;9</div>
+          <h4>Final checks</h4>
+          <ul>
+            <li>Confirm venue set-up plan, sound system, first aid, security</li>
+            <li>Lock in the panel of judges for pillar pitching</li>
+            <li>Send reminders to confirmed delegates</li>
+            <li>Pre-camp briefing for SK officers and facilitators</li>
+          </ul>
+        </div>
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Week 6 &middot; Aug 10&ndash;18</div>
+          <h4>Tighten &amp; confirm</h4>
+          <ul>
+            <li>Lock final headcount and per-barangay delegation list</li>
+            <li>Finish printing modules, IDs, certificates, tarps</li>
+            <li>Close out any pending letters/permits (venue, DepEd, security)</li>
+            <li>Final coordination call with all facilitators and station leads</li>
+          </ul>
+        </div>
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Aug 19&ndash;20</div>
+          <h4>Site set-up</h4>
+          <ul>
+            <li>Deliver supplies, set up the 6 pillar stations</li>
+            <li>Final walkthrough with the full facilitator team</li>
+          </ul>
+        </div>
+
+        <div class="runway-item milestone">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Aug 21&ndash;23</div>
+          <h4>Camp Days &mdash; Tindog Kabataan Camp</h4>
+          <ul>
+            <li>3 days, 2 nights, ~120&ndash;150 delegates on-site</li>
+          </ul>
+        </div>
+
+        <div class="runway-item">
+          <div class="runway-dot"></div>
+          <div class="runway-week">Aug 24&ndash;Sep 6</div>
+          <h4>Follow-through</h4>
+          <ul>
+            <li>Compile documentation &amp; recap for the Tindog Bantayan site</li>
+            <li>Package the 6 pillar action plans for SB resolution/adoption</li>
+            <li>Set a quarterly monitoring calendar so pillar teams stay accountable</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGISTICS -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="tag">At a Glance</span>
+        <h2>Logistics Snapshot</h2>
+      </div>
+    </div>
+    <div class="logi-grid">
+      <div class="logi-card"><div class="label">Venue type</div><div class="val">On-island resort / school with grounds</div><p>Needs open space for 6 stations + a bonfire area</p></div>
+      <div class="logi-card"><div class="label">Facilitators</div><div class="val">6 pillar leads + 3 module leads</div><p>Pull from MENRO, MSWDO, DepEd, BFAR, SK officers</p></div>
+      <div class="logi-card"><div class="label">Funding route</div><div class="val">SK Fed + Vice Mayor's office</div><p>Formalize through SB resolution before Week 1 ends</p></div>
+      <div class="logi-card"><div class="label">Output</div><div class="val">6 adoptable action plans</div><p>Handed to SB for formal resolution after camp</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="closing">
+  <div class="wrap">
+    <h2>Three days in. A year of pillar work out.</h2>
+    <p>This camp only works if the pitched plans actually get adopted &mdash; build the SB resolution step into Week 1, not an afterthought after Day 3.</p>
+    <div class="tagline">Tindog Kabataan &middot; Bantayan, Cebu &middot; 2026</div>
+  </div>
+</footer>
+
+<script>
+function showDay(n){
+  document.querySelectorAll('.day-tab').forEach((t,i)=>t.classList.toggle('active', i===n-1));
+  document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('day'+n).classList.add('active');
+}
+</script>
+
+</body>
+</html>
